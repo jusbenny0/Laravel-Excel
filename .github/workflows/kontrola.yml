@@ -1,0 +1,23 @@
+name: Kontrola
+on:
+  push:
+    branches: ['ci/kontrola-column-limit']
+permissions: {}
+jobs:
+  t:
+    name: ${{ matrix.v }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [base, fix]
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240
+        with: { php-version: 8.4, extensions: 'dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, intl, gd, exif, iconv', coverage: none }
+      - run: composer update --prefer-dist -n --no-progress
+      - if: matrix.v == 'base'
+        run: git checkout 24810ee03933eecc200900d35d89a9871ffc3030 -- src
+      - run: vendor/bin/phpunit -c phpunit.xml.dist tests/KontrolaTest.php --no-progress
