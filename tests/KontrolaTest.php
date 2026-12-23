@@ -50,21 +50,21 @@ abstract class KBase
         return ['a' => 'required'];
     }
 
-    public function model(array $row)
+    public function model(array $row): null
     {
         self::$log[] = $row;
 
         return null;
     }
 
-    public function collection(Collection $rows)
+    public function collection(Collection $rows): void
     {
         foreach ($rows as $r) {
             self::$log[] = $r->toArray();
         }
     }
 
-    public function onRow(Row $row)
+    public function onRow(Row $row): void
     {
         self::$log[] = [$row->getIndex(), $row->isEmpty(false, 'B'), $row->isEmpty(), $row->isEmpty(false, 'B'), $row->toArray()];
     }
