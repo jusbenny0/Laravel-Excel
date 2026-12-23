@@ -3,10 +3,10 @@ name: 'Lint'
 on:
   push:
     branches:
-      - 4.x
+      - 'ci/**'
   pull_request:
     branches:
-      - 4.x
+      - 'ci/**'
 
 permissions: {}
 
